@@ -5,7 +5,7 @@ Below is an example of a very basic script using Symbiont. You should compare th
 
 require 'symbiont'
 
-require 'rspec'
+require 'rspec/expectations'
 include RSpec::Matchers
 
 class Stardate
