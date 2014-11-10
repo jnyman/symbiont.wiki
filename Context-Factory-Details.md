@@ -13,6 +13,11 @@ class Practice
   url_is 'http://localhost:9292/practice'
 end
 
+class Weight
+  attach Symbiont
+  url_is 'http://localhost:9292/weight'
+end
+
 describe 'Context Factory' do
   before(:each) do
     symbiont_browser_for :phantomjs
@@ -25,17 +30,19 @@ describe 'Context Factory' do
     model = on_view(Practice)
     expect(@model).to be(model)
   end
+
+  after(:each) do
+    @browser.close
+  end
 end
 ```
 
 What this shows you is that using a context factory produces instance variables that you can use to reference the active model. You can use either `@page` or `@model`, whichever you prefer. Both will refer to the same instance. The naming difference is simply because not all models are page objects.
 
+From this point forward I'll only show the basic describe block, assuming that if you want to try these out, you'll paste them at the relevant places.
+
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'uses an existing object reference with on_view' do
     page1 = on_view(Practice)
     page2 = on(Practice)
@@ -56,10 +63,6 @@ What if you want a new instance, however?
 
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'will not use an existing object reference with on_new' do
     page1 = on(Practice)
     page2 = on_new(Practice)
@@ -74,10 +77,6 @@ Similar to the `@page` or `@model` instance described earlier, there is another 
 
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'will set a context instance to be used outside the factory' do
     page = on_set(Practice)
     expect(@context).to be(page)
@@ -91,10 +90,6 @@ Here you can see that a `@context` instance variable can be set if you use the `
 
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'will use an existing object reference with on_set' do
     page1 = on(Practice)
     page2 = on_set(Practice)
@@ -107,10 +102,6 @@ Now let's see how `on_set` can be used in context.
 
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'will use an existing context when using on after using on_set' do
     page1 = on_set(Practice)
 
@@ -150,10 +141,6 @@ The same logic happens if you use the `on_new` factory, which you can see with t
 
 ```ruby
 describe 'Context Factory' do
-  before(:each) do
-    symbiont_browser_for :phantomjs
-  end
-
   it 'will use an existing context when using on_new after using on_set' do
     page1 = on_set(Practice)
 
@@ -181,3 +168,26 @@ describe 'Context Factory' do
 end
 ```
 
+Finally, what happens when you do want to stop using a context that you set? That's where `on_new` comes to the rescue.
+
+```ruby
+describe 'Context Factory' do
+  it 'will clear an existing context using on_new after using on_set' do
+    page1 = on_set(Practice)
+
+    # page1 is CONTEXT, PAGE
+    expect(@context).to be(page1)
+    expect(@page).to be(page1)
+
+    page2 = on_new(Practice)
+
+    # page2 is new PAGE, CONTEXT is reset because it's the same page.
+    expect(@page).to be(page2)
+    expect(@context).to be_nil
+
+    expect(page1).not_to be(page2)
+  end
+end
+```
+
+All of this should give you a good idea of how the context factory is used.
