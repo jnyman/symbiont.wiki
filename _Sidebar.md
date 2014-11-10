@@ -5,6 +5,12 @@
 * [[Basic Page Definition]]
 * [[Basic Context Factory]]
 
+**Data**
+
+* [[Base Data in Models]]
+* [[Data Setters]]
+* [[Data Builders]]
+
 **Techniques**
 
 * [[Drag and Drop]]
