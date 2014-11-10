@@ -8,3 +8,4 @@
 **Techniques**
 
 * [[Drag and Drop]]
+* [[Scrolling]]
