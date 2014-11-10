@@ -70,3 +70,114 @@ end
 
 This shows that you can use an `on_new` factory which will create a new instance of the model you are dealing with.
 
+Similar to the `@page` or `@model` instance described earlier, there is another way that context is set.
+
+```ruby
+describe 'Context Factory' do
+  before(:each) do
+    symbiont_browser_for :phantomjs
+  end
+
+  it 'will set a context instance to be used outside the factory' do
+    page = on_set(Practice)
+    expect(@context).to be(page)
+    expect(@page).to be(@context)
+    expect(@model).to be(@context)
+  end
+end
+```
+
+Here you can see that a `@context` instance variable can be set if you use the `on_set` factory. When this context is established, the `@page` and `@model` will be the `@context`. Now let's consider why you would use this. First, let's make sure that `on_set` will use an existing model:
+
+```ruby
+describe 'Context Factory' do
+  before(:each) do
+    symbiont_browser_for :phantomjs
+  end
+
+  it 'will use an existing object reference with on_set' do
+    page1 = on(Practice)
+    page2 = on_set(Practice)
+    expect(page1).to be(page2)
+  end
+end
+```
+
+Now let's see how `on_set` can be used in context.
+
+```ruby
+describe 'Context Factory' do
+  before(:each) do
+    symbiont_browser_for :phantomjs
+  end
+
+  it 'will use an existing context when using on after using on_set' do
+    page1 = on_set(Practice)
+
+    # page1 is context, page
+    expect(@context).to be(page1)
+    expect(@page).to be(page1)
+
+    page2 = on(Weight)
+
+    # page2 is page, but not context
+    expect(@page).to be(page2)
+    expect(@context).not_to be(page2)
+    expect(@context).to be(page1)
+
+    page3 = on(Practice)
+
+    # page3 is page, and context
+    expect(@page).to be(page3)
+    expect(@context).to be(page3)
+    expect(@context).to be(page1)
+
+    expect(page1).not_to be(page2)
+    expect(page1).to be(page3)
+  end
+end
+```
+
+It's best to just follow that example through and make sure you understand it. It helps to consider the factories being called in isolation:
+
+* on_set(Practice)
+* on(Weight)
+* on(Practice)
+
+Basically `page1` has set the context for the model Practice. That means the next time Practice is referenced -- in this case, with `page3` -- the same reference is used. This is the case even though there was an intervening model (Weight) created with a factory.
+
+The same logic happens if you use the `on_new` factory, which you can see with this test:
+
+```ruby
+describe 'Context Factory' do
+  before(:each) do
+    symbiont_browser_for :phantomjs
+  end
+
+  it 'will use an existing context when using on_new after using on_set' do
+    page1 = on_set(Practice)
+
+    # page1 is context, page
+    expect(@context).to be(page1)
+    expect(@page).to be(page1)
+
+    page2 = on_new(Weight)
+
+    # page2 is page, page1 is context
+    expect(@page).to be(page2)
+    expect(@context).not_to be(page2)
+    expect(@context).to be(page1)
+
+    page3 = on(Practice)
+
+    # page3 is page, and context
+    expect(@page).to be(page3)
+    expect(@context).to be(page3)
+    expect(@context).to be(page1)
+
+    expect(page1).not_to be(page2)
+    expect(page1).to be(page3)
+  end
+end
+```
+
