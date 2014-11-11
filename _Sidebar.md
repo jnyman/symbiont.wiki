@@ -18,8 +18,9 @@
 
 **Techniques**
 
-* [[Drag and Drop]]
 * [[Scrolling]]
-* [[JavaScript Messages]]
+* [[Drag and Drop]]
+* [[DOM Traversal]]
 * [[Nested Elements]]
 * [[Frames and iFrames]]
+* [[JavaScript Messages]]
