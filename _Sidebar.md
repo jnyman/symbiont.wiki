@@ -15,3 +15,4 @@
 
 * [[Drag and Drop]]
 * [[Scrolling]]
+* [[JavaScript Messages]]
