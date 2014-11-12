@@ -19,6 +19,7 @@
 **Elements**
 
 * [[Tables]]
+* [[Advanced Tables]]
 
 **Techniques**
 
