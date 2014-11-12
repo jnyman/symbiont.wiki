@@ -8,6 +8,7 @@
 **API**
 
 * [[Internal API]]
+* [[External API for Querying]]
 
 **Waiting**
 
