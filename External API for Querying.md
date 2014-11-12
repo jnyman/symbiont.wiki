@@ -4,7 +4,7 @@ The external API is mainly concerned with getting at aspects of an element so th
 
 This page will be presented in the form of snippets of an executable script. The script will run against one of the Dialogic pages.
 
-* [Common Attributes](##Common-Attributes)
+* [Common Attributes](#Common-Attributes)
 * [Attributes and Styles](#Attributes-and-Styles)
 * [Focus, Flash, and Fire](#Focus-Flash-and-Fire)
 * [Key Press Simulation](#Key-Press-Simulation)
@@ -35,6 +35,7 @@ symbiont_browser
 page = Practice.new
 ```
 
+<a name="Common-Attributes"></a>
 ## Common Attributes
 
 You can query the common attributes that are generally provided for in the HTML specifications.
@@ -69,6 +70,7 @@ You can grab the tag name:
 expect(page.multiphasic.tag_name).to eq 'input'
 ```
 
+<a name="Attributes-and-Styles"></a>
 ## Attributes and Styles
 
 You can get style information related to an element.
@@ -85,6 +87,7 @@ expect(page.signup_form.attribute_value('method')).to eq 'post'
 expect(page.signup_form.attribute_value('action')).to eq 'http://localhost:9292/practice#'
 ```
 
+<a name="Focus-Flash-and-Fire"></a>
 ## Focus, Flash, and Fire
 
 You can "fire" events by calling the event attribute method provided on the element:
@@ -106,6 +109,7 @@ page.conspiracy.focus
 expect(page.conspiracy.focused?).to be_truthy
 ```
 
+<a name="Key-Press-Simulation"></a>
 ## Key Press Simulation
 
 You can use send key presses to an element and that includes using modifier characters, like Alt, Shift, or Ctrl.
