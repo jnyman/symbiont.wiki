@@ -26,6 +26,7 @@
 
 * [[Tables]]
 * [[Advanced Tables]]
+* [[Element Declarations]]
 
 **Techniques**
 
