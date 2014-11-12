@@ -5,6 +5,10 @@
 * [[Basic Page Definition]]
 * [[Basic Context Factory]]
 
+**API**
+
+* [[Internal API]]
+
 **Waiting**
 
 * [[Wait States]]
