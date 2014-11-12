@@ -9,6 +9,7 @@
 
 * [[Internal API]]
 * [[External API for Querying]]
+* [[External API for Manipulating]]
 
 **Waiting**
 
