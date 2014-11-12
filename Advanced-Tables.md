@@ -127,3 +127,63 @@ end
 ```
 
 If there is more than one row that matches the criteria, the match count will be the count of however many were matched but do note that only the first one matched will be returned.
+
+You can do more clever things if you're willing to use tools to help you. For example, consider the following script:
+
+```ruby
+require 'symbiont'
+require 'nokogiri'
+
+module Watir
+  class Table
+    def row_count
+      self.trs.size
+    end
+
+    def column_count
+      self.row.cells.length
+    end
+
+    def to_a
+      doc = Nokogiri::HTML.parse(self.html)
+      dataArray = Array.new()
+      doc.xpath('//td').each do |element|
+        dataArray << (element.text)
+      end
+      table_array = Array.new
+      for i in (0...self.row_count)
+        tinyArray = Array.new
+        for j in (0...self.column_count)
+          tinyArray << dataArray[0]
+          dataArray.delete_at(0)
+        end
+        table_array << tinyArray
+      end
+      table_array
+    end
+  end
+end
+
+class Warcraft
+  attach Symbiont
+
+  url_is 'http://localhost:9292/warcraft'
+
+  table :race_table,  class: 'wowClassTable', index: 0
+  table :class_table, class: 'wowClassTable', index: 1
+end
+
+symbiont_browser
+
+page = Warcraft.new
+page.view
+```
+
+Here I've provided a `to_a` method for a Watir table element. This requires the use of [Nokogiri](http://www.nokogiri.org/). To see this in action, simply do this:
+
+```ruby
+table_array = page.race_table.to_a
+puts table_array.inspect
+puts table_array[0][0]
+puts table_array.size
+```
