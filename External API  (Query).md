@@ -4,7 +4,7 @@ The external API is mainly concerned with getting at aspects of an element so th
 
 This page will be presented in the form of snippets of an executable script. The script will run against one of the Dialogic pages.
 
-* [Common Attributes](#Common-Attributes)
+* [Common Attributes](##Common-Attributes)
 * [Attributes and Styles](#Attributes-and-Styles)
 * [Focus, Flash, and Fire](#Focus-Flash-and-Fire)
 * [Key Press Simulation](#Key-Press-Simulation)
