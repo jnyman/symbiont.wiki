@@ -2,6 +2,22 @@ This page will document internal aspects of the Symbiont API. This refers to met
 
 This page will be presented in the form of snippets of an executable script. The script will run against one of the Dialogic pages.
 
+* [visit](#visit)
+* [view](#view)
+* [has_correct_url?](#has-correct-url)
+* [has_correct_title?](#has-correct-title)
+* [verified?](#verified)
+* [asserted_url](#asserted-url)
+* [url_match](#url-match)
+* [asserted_title](#asserted-title)
+* [url](#url)
+* [title](#title)
+* [markup](#markup)
+* [text](#text)
+* [screenshot](#screenshot)
+* [run_script](#run-script)
+* [JavaScript Dialogs](#javascript-dialogs)
+
 Your test script should start like this:
 
 ```ruby
@@ -29,6 +45,7 @@ symbiont_browser
 page = Practice.new
 ```
 
+<a name="visit"></a>
 ## visit
 
 You can call `visit` to navigate to a specific page by passing in the URL. The `navigate_to` method is an alias to `visit`. Both of the following would do the same thing:
@@ -38,6 +55,7 @@ page.visit('http://localhost:9292/practice')
 page.navigate_to('http://localhost:9292/practice')
 ```
 
+<a name="view"></a>
 ## view
 
 The `view` method visits the page but, unlike `visit`, relies on the `url_is` assertion declaration from the model. The call to `view` returns an instance of the model. This allows you to chain methods to view if you want.
@@ -47,6 +65,7 @@ page.view
 expect(page).to be_instance_of(Practice)
 ```
 
+<a name="has-correct-url"></a>
 ## has_correct_url?
 
 A call to `has_correct_url?` returns true or false if the actual URL found in the browser matches the `url_matches` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
@@ -56,6 +75,7 @@ expect(page.has_correct_url?).to be_truthy
 page.should have_correct_url
 ```
 
+<a name="has-correct-title"></a>
 ## has_correct_title?
 
 A call to `has_correct_title?` returns true or false if the actual title of the current page in the browser matches the `title_is` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
@@ -65,6 +85,7 @@ expect(page.has_correct_title?).to be_truthy
 page.should have_correct_title
 ```
 
+<a name="verified"></a>
 ## verified?
 
 A call to `verified?` returns true if both `has_correct_url?` and `has_correct_title?` return true. The `verified?` action will return false if either `has_correct_url?` and `has_correct_title?` are false.
@@ -73,6 +94,7 @@ A call to `verified?` returns true if both `has_correct_url?` and `has_correct_t
 expect(page.verified?).to be_truthy
 ```
 
+<a name="asserted-url"></a>
 ## asserted_url
 
 A call to `asserted_url returns what the `url_is` assertion is for the given model.
@@ -81,6 +103,7 @@ A call to `asserted_url returns what the `url_is` assertion is for the given mod
 expect(page.asserted_url).to eq 'http://localhost:9292/practice'
 ```
 
+<a name="url-match"></a>
 ## url_match
 
 A call to `url_match` returns what the `url_matches` assertion is for the given model.
@@ -89,6 +112,7 @@ A call to `url_match` returns what the `url_matches` assertion is for the given 
 expect(page.url_match).to match /:\d{4}/
 ```
 
+<a name="asserted-title"></a>
 ## asserted_title
 
 A call to `asserted_title` returns what the `title_is` assertion is for the given page.
@@ -97,6 +121,7 @@ A call to `asserted_title` returns what the `title_is` assertion is for the give
 expect(page.asserted_title).to eq 'Dialogic - Practice Page'
 ```
 
+<a name="url"></a>
 ## url
 
 A call to `url` returns the actual URL of the page that is displayed in the browser. The `page_url` and `current_url` actions are both aliases to `url`.
@@ -107,6 +132,7 @@ expect(page.page_url).to eq 'http://localhost:9292/practice'
 expect(page.current_url).to eq 'http://localhost:9292/practice'
 ```
 
+<a name="title"></a>
 ## title
 
 A call to `title` returns the actual title of the page. The `page_title` action is an alias to `title`.
@@ -116,6 +142,7 @@ expect(page.title).to eq 'Dialogic - Practice Page'
 expect(page.page_title).to eq 'Dialogic - Practice Page'
 ```
 
+<a name="markup"></a>
 ## markup
 
 A call to `markup` returns all markup on a page. Generally you don't just want the entire markup but rather want to parse the output of the `markup` call. The `html` action is an alias of `markup`.
@@ -126,6 +153,7 @@ expect(page.markup.count '<input>').to eq 2964
 expect(page.html.include? '<label><strong>Selector:</strong>').to be_truthy
 ```
 
+<a name="text"></a>
 ## text
 
 A call to `text` returns all text on a page. Note that this is text that is taken out of the markup context. It is unlikely you will just want the entire text but rather want to parse the output of the `text` call. The `page_text` action is an alias of `text`.
@@ -135,6 +163,7 @@ expect(page.text.include? 'Apocalypticists').to be_truthy
 expect(page.page_text.include? 'Apocalypticists').to be_truthy
 ```
 
+<a name="screenshot"></a>
 ## screenshot
 
 A call to `screenshot` saves a screenshot of the current browser page. Note that this will grab the entire browser page, even portions of it that are off panel and need to be scrolled to. You can pass in the path and filename of the image that you want the screenshot saved to. The `save_screenshot` action is an alias of `screenshot`.
@@ -144,6 +173,7 @@ page.screenshot('practice_page.png')
 page.save_screenshot('practice_page.png')
 ```
 
+<a name="run-script"></a>
 ## run_script
 
 A call to `run_script` allows you to run JavaScript against the page.
@@ -163,6 +193,7 @@ result = page.run_script(script, page.view_in_frame)
 expect(result).to eq 'View Weight Calculator in Frame'
 ```
 
+<a name="javascript-dialogs"></a>
 ## JavaScript Dialogs
 
 Symbiont does let you interact with JavaScript pop-up message boxes.
