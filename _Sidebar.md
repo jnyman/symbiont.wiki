@@ -25,6 +25,7 @@
 **Elements**
 
 * [[Tables]]
+* [[Checkboxes]]
 * [[Advanced Tables]]
 * [[Element Declarations]]
 
