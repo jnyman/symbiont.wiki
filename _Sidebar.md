@@ -1,5 +1,6 @@
 **Progression**
 
+* [[Framework Philosophy]]
 * [[Basic Watir Script]]
 * [[Basic Symbiont Script]]
 * [[Basic Page Definition]]
