@@ -59,7 +59,7 @@ The basic way for me to select an item from a select list is simply to call the 
 
 ```ruby
 page.villain_list.select 'Carnage'
-``
+```
 
 However I could also use my convenience method:
 
