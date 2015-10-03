@@ -38,7 +38,7 @@ class Stardate
   end
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 @page = Stardate.new
 @page.view
