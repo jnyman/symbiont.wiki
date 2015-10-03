@@ -49,7 +49,7 @@ class Practice
   alias_method :get_selected_options_for, :get_selected_option_for
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 page = Practice.new
 page.view
