@@ -19,7 +19,7 @@ class Practice
   div :droppable, id: "droppable"
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 @page = Practice.new
 @page.view
