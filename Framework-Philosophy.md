@@ -4,7 +4,9 @@ Symbiont is a framework because it provides inversion of control and that is one
 
 A library is essentially a set of objects you can instantiate so that you can call methods on them. Each message call does some work and returns control to your application.
 
-A framework embodies a bit of design. In order to use the framework you need to insert your behavior into various places in the framework by some mechanism that the framework provides. The framework's code then calls your code at these points. Both libraries and frameworks define an API. So think of a library as a certain function of an application, a framework as the skeleton of the application, and an API is connector to put those together.
+A framework embodies a bit of design. In order to use the framework you need to insert your behavior into various places in the framework by some mechanism that the framework provides. The framework's code then calls your code at these points. That's an important point: your code isn't so much calling the framework as it is the reverse.
+
+Along with this, both libraries and frameworks will tend to define an API. So think of a library as a certain function of an application, a framework as the skeleton of the application, and an API is connector to put those together.
 
 Consider some of how Symbiont functions:
 
@@ -13,7 +15,7 @@ Consider some of how Symbiont functions:
 * Assertion declarations state facts about the page or activity.
 * Element declarations are used to specify web elements and to drive browser actions.
 
-What these points taken together means is that your tests themselves are a type of interface that Symbiont can hook into, looking for particular aspects. If those aspects are found, Symbiont will hook into them and utilize them as part of the test execution.
+What these points taken together mean is that your tests themselves are a type of interface that Symbiont can hook into, looking for particular aspects. If those aspects are found, Symbiont will hook into them and utilize them as part of the test execution.
 
 ## By Comparison ... Consider jQuery
 
