@@ -27,8 +27,8 @@ Symbiont.set_browser
 expect(@page.droppable.text).to eq "Drop here"
 
 @page.draggable.fire_event("onmousedown")
-@browser.driver.action.click_and_hold(@page.draggable.wd).perform
-@browser.driver.action.move_to(@page.droppable.wd).perform
+Symbiont.browser.driver.action.click_and_hold(@page.draggable.wd).perform
+Symbiont.browser.driver.action.move_to(@page.droppable.wd).perform
 @page.droppable.fire_event("onmouseup")
 
 expect(@page.droppable.text).to eq "Dropped!"
