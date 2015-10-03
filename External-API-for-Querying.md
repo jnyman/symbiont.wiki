@@ -30,7 +30,7 @@ class Practice
   label      :camo_armor_label, for: 'camoArmor'
 end
 
-symbiont_browser
+Symbiont.set_browser
  
 page = Practice.new
 ```
