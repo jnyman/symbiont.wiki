@@ -9,7 +9,7 @@ class Warp
   include Symbiont
 
   url_is   'http://localhost:9292/warp'
-  title_is 'Warp Speed Calculator | Fluency'
+  title_is 'Symbiote - Warp Speed Calculator'
 
   text_field :warpFactor, id: 'warpInput'
   text_field :velocity,   id: 'velocityInput'
