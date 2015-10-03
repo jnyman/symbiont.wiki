@@ -43,7 +43,7 @@ class Warcraft
   table :class_table, class: 'wowClassTable', index: 1
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 page = Warcraft.new
 page.view
