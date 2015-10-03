@@ -39,7 +39,7 @@ The benefit of a page model is that you can create a page object from it. Symbio
 To turn the above into a page object, you could do this:
 
 ```ruby
-symbiont_browser
+Symbiont.set_browser
 
 page = Warp.new
 ```
@@ -50,10 +50,10 @@ Keep in mind that `attach Symbiont` line. Since that line is in place, this mean
 
 ## Drivers for the Model
 
-Symbiont does provide its own browser driver and thus you can just tell Symbiont to use it, which is what symbiont_browser does. By default, this browser driver (which is watir-webdriver) will use Firefox. You can specify a different browser like this:
+Symbiont does provide its own browser driver and thus you can just tell Symbiont to use it, which is what set_browser does. By default, this browser driver (which is watir-webdriver) will use Firefox. You can specify a different browser like this:
 
 ```ruby
-symbiont_browser_for :chrome
+Symbiont.set_browser :chrome
 
 page = Warp.new
 ```
@@ -61,7 +61,7 @@ page = Warp.new
 Or
 
 ```ruby
-symbiont_browser_for :phantomjs
+Symbiont.set_browser :phantomjs
 
 page = Warp.new
 ```
@@ -90,6 +90,6 @@ end
 model = MyDatabase.new
 ```
 
-In this case, you may not even need to call the `symbiont_browser`.
+In this case, you may not even need to call the `Symbiont.set_browser`.
 
 Right now there is not a great deal of provision in Symbiont for handling non-GUI models. I have a post on [Models, Rules, and Features](http://testerstories.com/2014/11/specify-use-case-models-rules-and-features/) that gives an idea of how a model that has both GUI and non-GUI aspects can be conceptualized.
