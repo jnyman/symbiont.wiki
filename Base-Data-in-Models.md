@@ -38,7 +38,7 @@ The way Ruby merge works is that any value for entries with duplicate keys will 
 Here's an example test that references the above model:
 
 ```ruby
-symbiont_browser
+Symbiont.set_browser
 
 page = Warp.new
 page.view
