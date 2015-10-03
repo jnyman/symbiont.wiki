@@ -13,7 +13,7 @@ class Practice
   text_field :email, -> { practice.text_field(id: 'email') }
 end
 
-symbiont_browser
+Symbiont.set_browser
  
 page = Practice.new
 page.view
