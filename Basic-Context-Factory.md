@@ -14,9 +14,9 @@ class Stardate
 
   url_is      'http://localhost:9292/stardate'
   url_matches /:\d{4}\/stardate/
-  title_is    'Dialogic - Stardate Calculator'
+  title_is    'Symbiote - Stardate Calculator'
 
- checkbox   :enable,        id: 'enableForm'
+  checkbox   :enable,        id: 'enableForm'
   radio      :tng_era,       id: 'tngEra'
   text_field :stardate,      id: 'stardateValue'
   text_field :calendar,      id: 'calendarValue'
@@ -45,7 +45,7 @@ on(Stardate).convert_tng_date('56844.9')
 on(Stardate).date_should_contain('2379')
 on(Stardate).date_should_be('Mon, 05 Nov 2379 09:19:26 GMT')
 
-@browser.close
+Symbiont.browser.close
 ```
 
 You can condense the factory as such:
