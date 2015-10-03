@@ -4,8 +4,8 @@ This page will be presented in the form of snippets of an executable script. The
 
 * [visit](#visit)
 * [view](#view)
-* [has_correct_url?](#has-correct-url)
-* [has_correct_title?](#has-correct-title)
+* [correct_url?](#correct-url)
+* [correct_title?](#correct-title)
 * [verified?](#verified)
 * [asserted_url](#asserted-url)
 * [url_match](#url-match)
@@ -40,7 +40,7 @@ class Practice
   button :prompt,  id: 'promptButton'
 end
 
-symbiont_browser
+Symbiont.set_browser
  
 page = Practice.new
 ```
@@ -65,23 +65,23 @@ page.view
 expect(page).to be_instance_of(Practice)
 ```
 
-<a name="has-correct-url"></a>
-## has_correct_url?
+<a name="correct-url"></a>
+## correct_url?
 
-A call to `has_correct_url?` returns true or false if the actual URL found in the browser matches the `url_matches` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
+A call to `correct_url?` returns true or false if the actual URL found in the browser matches the `url_matches` assertion. Given that `correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
 
 ```ruby
-expect(page.has_correct_url?).to be_truthy
+expect(page.correct_url?).to be_truthy
 page.should have_correct_url
 ```
 
-<a name="has-correct-title"></a>
-## has_correct_title?
+<a name="correct-title"></a>
+## correct_title?
 
-A call to `has_correct_title?` returns true or false if the actual title of the current page in the browser matches the `title_is` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
+A call to `correct_title?` returns true or false if the actual title of the current page in the browser matches the `title_is` assertion. Given that `correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
 
 ```ruby
-expect(page.has_correct_title?).to be_truthy
+expect(page.correct_title?).to be_truthy
 page.should have_correct_title
 ```
 
