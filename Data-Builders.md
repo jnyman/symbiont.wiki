@@ -19,7 +19,7 @@ Now to test this, use the following script:
 ```ruby
 include Symbiont::DataBuilder
 
-symbiont_browser
+Symbiont.set_browser
 
 page = Warp.new
 page.view
