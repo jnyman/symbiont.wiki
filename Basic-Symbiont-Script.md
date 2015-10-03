@@ -27,7 +27,7 @@ Symbiont.set_browser
 @page = Stardate.new
 @page.view
 
-expect(@page.verified?).to be_truthy
+expect(@page).to be_verified
 
 @page.enable.check
 @page.tng_era.set
@@ -39,5 +39,5 @@ date = @page.calendar.value
 expect(date).to match '2379'
 expect(date).to eq 'Mon, 05 Nov 2379 09:19:26 GMT'
 
-@browser.close
+Symbiont.browser.close
 ```
