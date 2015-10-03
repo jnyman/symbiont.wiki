@@ -19,7 +19,7 @@ class Warp
   table      :warp_factors, id: 'warpFactor'
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 page = Warp.new
 page.view
