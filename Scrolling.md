@@ -12,7 +12,7 @@ class Practice
   iframe :iframe1, id: 'iframe_1'
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 @page = Practice.new(@browser)
 @page.view
