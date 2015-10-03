@@ -12,7 +12,7 @@ include RSpec::Matchers
 
 @browser.goto 'http://localhost:9292/stardate'
 
-expect(@browser.title).to eq 'Dialogic - Stardate Calculator'
+expect(@browser.title).to eq 'Symbiote - Stardate Calculator'
 expect(@browser.url).to eq 'http://localhost:9292/stardate'
 
 @browser.checkbox(id: 'enableForm').set
