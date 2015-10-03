@@ -20,7 +20,7 @@ end
 
 describe 'Context Factory' do
   before(:each) do
-    symbiont_browser_for :phantomjs
+    Symbiont.set_browser :phantomjs
   end
 
   it 'will set a page instance to be used outside the factory' do
