@@ -19,7 +19,7 @@ end
 With a base data concept, you can have hashes of base data in your page model. However, as an extension of that idea, Symbiont allows you to specify that base data on the fly by simply specifying what data you want to use. Here's an example of a script that does just that:
 
 ```ruby
-symbiont_browser
+Symbiont.set_browser
 
 page = Warp.new
 page.view
@@ -58,7 +58,7 @@ end
 Here's a script that would let you check the 'enable' checkbox and set the 'tngEra' radio:
 
 ```ruby
-symbiont_browser
+Symbiont.set_browser
 
 page = Stardate.new
 page.view
