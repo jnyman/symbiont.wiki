@@ -19,7 +19,7 @@ end
 In order to know that it has to handle a JavaScript message box, Symbiont must have the action that will cause the JavaScript box to appear wrapped up in a 'block'. Here is an example of clicking the 'Alert' button on the web elements page which you can add to your script:
 
 ```ruby
-symbiont_browser
+Symbiont.set_browser
 
 page = Practice.new
 page.view
