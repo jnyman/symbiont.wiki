@@ -21,7 +21,7 @@ class Practice
  
   url_is 'http://localhost:9292/practice'
   url_matches /:\d{4}/
-  title_is 'Dialogic - Practice Page'
+  title_is 'Symbiote - Practice Page'
  
   radio      :multiphasic,      id:  'mtc'
   button     :confirm,          id:  'confirmButton'
