@@ -1,6 +1,11 @@
 Symbiont is a Ruby gem that provides a micro-framework for automated testing. Specifically, Symbiont allows you to leverage the power of describing your application in terms of activity and page models.
 
-What Symbiont does is attach to any such models. It then proxies [watir-webdriver](http://watirwebdriver.com/) to the model and allows you to call Watir actions directly based on elements or actions that you provide on the model. The reason for using Watir rather than the sometimes more popular Selenium is mainly because (1) watir-webDriver provides a nice high-level API and (2) Selenium is incredibly annoying to work with directly. Note, however, that watir-webdriver does allow you to drop down to [selenium-webdriver](http://docs.seleniumhq.org/projects/webdriver/) if you need to.
+What Symbiont does is attach to any such models. It then proxies [watir-webdriver](http://watirwebdriver.com/) to the model and allows you to call Watir actions directly based on elements or actions that you provide on the model. The reason for using Watir rather than the sometimes more popular Selenium is mainly for two reasons:
+
+1. Watir-WebDriver provides a nice high-level API.
+2. Selenium is incredibly annoying to work with directly.
+
+Do note, however, that watir-webdriver does allow you to drop down to [selenium-webdriver](http://docs.seleniumhq.org/projects/webdriver/) if you need to.
 
 The concept of activity models and page models are conceptually similar if not identical to the concept of [page objects](http://martinfowler.com/bliki/PageObject.html), which, as a concept, was formerly known as the [window driver](http://martinfowler.com/eaaDev/WindowDriver.html) pattern.
 
