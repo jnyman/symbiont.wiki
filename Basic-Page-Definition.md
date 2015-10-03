@@ -14,7 +14,7 @@ class Stardate
   
   url_is      'http://localhost:9292/stardate'
   url_matches /:\d{4}\/stardate/
-  title_is    'Dialogic - Stardate Calculator'
+  title_is    'Symbiote - Stardate Calculator'
 
   checkbox   :enable,        id: 'enableForm'
   radio      :tng_era,       id: 'tngEra'
@@ -43,11 +43,11 @@ Symbiont.set_browser
 @page = Stardate.new
 @page.view
 
-expect(@page.verified?).to be_truthy
+expect(@page).to be_verified
 
 @page.convert_tng_date('56844.9')
 @page.date_should_contain('2379')
 @page.date_should_be('Mon, 05 Nov 2379 09:19:26 GMT')
 
-@browser.close
+Symbiont.browser.close
 ```
