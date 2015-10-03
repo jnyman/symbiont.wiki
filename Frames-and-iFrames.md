@@ -16,7 +16,7 @@ class Practice
   text_field :weight, -> { boxframe.text_field(id: 'wt') }
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 page = Practice.new
 page.view
