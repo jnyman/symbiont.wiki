@@ -38,7 +38,7 @@ class Stardate
   end
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 on_view(Stardate)
 on(Stardate).convert_tng_date('56844.9')
