@@ -13,7 +13,7 @@ class Stardate
   
   url_is      'http://localhost:9292/stardate'
   url_matches /:\d{4}\/stardate/
-  title_is    'Dialogic - Stardate Calculator'
+  title_is    'Symbiote - Stardate Calculator'
 
   checkbox   :enable,        id: 'enableForm'
   radio      :tng_era,       id: 'tngEra'
