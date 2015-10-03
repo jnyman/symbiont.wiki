@@ -22,7 +22,7 @@ class Stardate
   button     :convert,       id: 'convert'
 end
 
-symbiont_browser
+Symbiont.set_browser
 
 @page = Stardate.new
 @page.view
