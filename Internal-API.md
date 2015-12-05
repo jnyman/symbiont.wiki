@@ -4,9 +4,11 @@ This page will be presented in the form of snippets of an executable script. The
 
 * [visit](#visit)
 * [view](#view)
-* [correct_url?](#correct-url)
-* [correct_title?](#correct-title)
+* [has_correct_url?](#has-correct-url)
+* [has_correct_title?](#has-correct-title)
 * [verified?](#verified)
+* [displayed?](#displayed)
+* [secure?](#secure)
 * [asserted_url](#asserted-url)
 * [url_match](#url-match)
 * [asserted_title](#asserted-title)
@@ -65,23 +67,23 @@ page.view
 expect(page).to be_instance_of(Practice)
 ```
 
-<a name="correct-url"></a>
-## correct_url?
+<a name="has-correct-url"></a>
+## has_correct_url?
 
-A call to `correct_url?` returns true or false if the actual URL found in the browser matches the `url_matches` assertion. Given that `correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
+A call to `has_correct_url?` returns true or false if the actual URL found in the browser matches the `url_matches` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
 
 ```ruby
-expect(page.correct_url?).to be_truthy
+expect(page.has_correct_url?).to be_truthy
 page.should have_correct_url
 ```
 
-<a name="correct-title"></a>
-## correct_title?
+<a name="has-correct-title"></a>
+## has_correct_title?
 
-A call to `correct_title?` returns true or false if the actual title of the current page in the browser matches the `title_is` assertion. Given that `correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
+A call to `has_correct_title?` returns true or false if the actual title of the current page in the browser matches the `title_is` assertion. Given that `has_correct_url?` is a predicate method, you can also use it as the basis of a "should" check.
 
 ```ruby
-expect(page.correct_title?).to be_truthy
+expect(page.has_correct_title?).to be_truthy
 page.should have_correct_title
 ```
 
@@ -92,6 +94,25 @@ A call to `verified?` returns true if both `has_correct_url?` and `has_correct_t
 
 ```ruby
 expect(page.verified?).to be_truthy
+```
+
+<a name="displayed"></a>
+## displayed?
+
+A call to `displayed?` is similar to `verified?` except that it only checks if the page displayed in the browser has the correct URL (i.e., only if `has_correct_url?` returns true).
+
+```
+expect(page.displayed?).to be_truthy
+```
+
+<a name="secure"></a>
+## secure?
+
+A call to `secure?` returns true if the page is secure and false otherwise. This is a simple check that looks for whether or not the current URL begins with 'https'. Given that `secure?` is a predicate method, you can also use it as the basis of a "should" check.
+
+```ruby
+expect(page.secure?).to be_truthy
+page.should be_secure
 ```
 
 <a name="asserted-url"></a>
