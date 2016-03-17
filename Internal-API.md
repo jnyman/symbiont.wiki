@@ -118,7 +118,7 @@ page.should be_secure
 <a name="asserted-url"></a>
 ## asserted_url
 
-A call to `asserted_url returns what the `url_is` assertion is for the given model.
+A call to `asserted_url` returns what the `url_is` assertion is for the given model.
 
 ```ruby
 expect(page.asserted_url).to eq 'http://localhost:9292/practice'
